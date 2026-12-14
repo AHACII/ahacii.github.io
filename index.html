@@ -1,31 +1,214 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/avatar.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <title>Abderrahim Ahadji</title>
-    <meta name="description" content="Welcome to my personal portfolio website.">
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abderrahim Ahadji — Développeur Android & Full Stack</title>
+<meta name="description" content="Étudiant ingénieur à SUPMTI Oujda. Applications Android (Kotlin, Jetpack Compose, ARCore) et web Full Stack (Laravel, Vue.js, React). Disponible pour un stage PFE.">
+<meta property="og:title" content="Abderrahim Ahadji — Développeur Android & Full Stack">
+<meta property="og:description" content="Applications Android en réalité augmentée et web Full Stack. Disponible pour un stage PFE.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ahacii.github.io/">
+<meta property="og:image" content="https://ahacii.github.io/preview-v2.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F4F1; --ink:#14201B; --muted:#51605A; --line:#CBD5CF;
+  --teal:#0B6E5C; --mint:#D6E9E0; --sun:#F2B84B; --card:#FBFCFB;
+  --display:"Bricolage Grotesque",Georgia,"Times New Roman",serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header.nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.nav strong{font:700 1.15rem var(--display)}
+.nav nav{display:flex;gap:22px}
+.nav nav a{text-decoration:none;color:var(--muted);font-size:.95rem}
+.nav nav a:hover{color:var(--teal)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:48px 0 88px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--mint);color:var(--teal);padding:6px 14px;border-radius:99px;font-weight:500;font-size:.9rem}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+h1{font:700 clamp(2.6rem,6vw,4.6rem)/1.02 var(--display);letter-spacing:-.025em;margin:20px 0 18px}
+.hero p.lead{max-width:34rem;color:var(--muted);font-size:1.15rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-block;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:500;border:1.5px solid var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--teal);border-color:var(--teal);color:#fff}
+/* AR phone */
+.stage{display:flex;flex-direction:column;align-items:center;gap:14px}
+.phone{width:270px;height:500px;border-radius:38px;background:#0d1411;padding:10px;box-shadow:0 30px 60px -28px rgba(20,32,27,.55)}
+.screen{position:relative;height:100%;border-radius:30px;overflow:hidden;cursor:crosshair;
+  background:linear-gradient(#E6ECE8 0 46%,#C9D4CD 46% 100%)}
+.screen::before{content:"";position:absolute;left:0;right:0;top:46%;height:2px;background:#B3C0B8}
+.floor{position:absolute;left:-30%;right:-30%;top:46%;bottom:-40%;transform-origin:top;transform:perspective(260px) rotateX(58deg);
+  background:
+   repeating-linear-gradient(90deg,rgba(11,110,92,.35) 0 1.5px,transparent 1.5px 34px),
+   repeating-linear-gradient(0deg,rgba(11,110,92,.35) 0 1.5px,transparent 1.5px 34px)}
+.chip{position:absolute;left:50%;transform:translateX(-50%);background:rgba(20,32,27,.88);color:#fff;font-size:.78rem;padding:6px 12px;border-radius:99px;white-space:nowrap}
+.chip.top{top:18px}
+.chip.bot{bottom:16px;background:var(--sun);color:var(--ink);font-weight:500}
+.piece{position:absolute;width:64px;height:34px;margin:-24px 0 0 -32px;border-radius:10px 10px 6px 6px;background:var(--teal);
+  box-shadow:0 12px 0 -4px rgba(20,32,27,.25), inset 0 8px 0 rgba(255,255,255,.18);animation:drop .35s ease-out}
+.piece::after{content:"";position:absolute;left:6px;right:6px;top:-12px;height:16px;border-radius:8px 8px 0 0;background:#0f8570}
+@keyframes drop{from{transform:translateY(-26px);opacity:0}to{transform:none;opacity:1}}
+.stage small{color:var(--muted);font-size:.9rem}
+.stage button{font:inherit;font-size:.9rem;background:none;border:0;color:var(--teal);cursor:pointer;text-decoration:underline}
+/* sections */
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font:700 clamp(1.8rem,3.5vw,2.5rem)/1.1 var(--display);letter-spacing:-.02em;margin-bottom:34px}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.card.big{grid-column:1/-1;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card.big .tags li{background:rgba(255,255,255,.12);color:#E6EFEA}
+.card.big a.more{color:var(--sun)}
+.card h3{font:700 1.45rem/1.2 var(--display)}
+.card p{color:var(--muted)}
+.card.big p{color:#C4D2CB;max-width:46rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.tags li{background:var(--mint);color:var(--teal);padding:3px 12px;border-radius:99px;font-size:.85rem;font-weight:500}
+a.more{margin-top:auto;font-weight:500;color:var(--teal)}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 36px}
+.skills h3{font:700 1.1rem var(--display);margin-bottom:10px}
+.skills ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.skills li{border:1px solid var(--line);background:var(--card);padding:4px 12px;border-radius:8px;font-size:.92rem}
+.timeline{list-style:none;padding:0;border-left:2px solid var(--line);margin-left:6px}
+.timeline li{position:relative;padding:0 0 34px 28px}
+.timeline li::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--teal)}
+.timeline time{color:var(--muted);font-size:.9rem}
+.timeline h3{font:700 1.2rem var(--display);margin:2px 0 6px}
+.timeline p{color:var(--muted);max-width:44rem}
+.contact{text-align:left}
+.contact p{color:var(--muted);max-width:36rem;margin-bottom:26px}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+footer{padding:28px 0 40px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr;padding-bottom:56px}
+  .projects,.skills{grid-template-columns:1fr}
+  .nav nav{gap:14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.piece{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <strong>Abderrahim Ahadji</strong>
+    <nav aria-label="Navigation principale">
+      <a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
 
-    <!-- Open Graph (Facebook, LinkedIn, etc.) -->
-    <meta property="og:title" content="Abderrahim Ahadji" />
-    <meta property="og:description" content="Welcome to my personal portfolio website." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://ahacii.github.io/" />
-    <meta property="og:image" content="https://ahacii.github.io/preview-v2.png" />
+  <main>
+    <div class="hero">
+      <div>
+        <span class="badge"><i></i>Disponible pour un stage PFE</span>
+        <h1>Je conçois des apps Android et des plateformes web.</h1>
+        <p class="lead">Étudiant en cycle ingénieur à SUPMTI Oujda. Je développe en Kotlin, Jetpack Compose et ARCore côté mobile, et avec Laravel, Vue.js, React et Angular côté web.</p>
+        <div class="cta">
+          <a class="btn main" href="#projets">Voir mes projets</a>
+          <a class="btn" href="mailto:abderrahimahadji@gmail.com">M’écrire</a>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="phone" aria-hidden="false">
+          <div class="screen" id="screen" role="button" tabindex="0" aria-label="Démo : touchez le sol pour placer un meuble">
+            <div class="floor"></div>
+            <span class="chip top">Surface détectée</span>
+            <span class="chip bot" id="count">Touchez le sol pour placer un meuble</span>
+          </div>
+        </div>
+        <small>Démo du placement de meubles de SmartHomeAR. <button id="reset" type="button">Réinitialiser</button></small>
+      </div>
+    </div>
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Abderrahim Ahadji" />
-    <meta name="twitter:description" content="Welcome to my personal portfolio website." />
-    <meta name="twitter:image" content="https://ahacii.github.io/preview-v2.png" />
+    <section id="projets">
+      <h2>Projets</h2>
+      <div class="projects">
+        <article class="card big">
+          <h3>SmartHomeAR — design d’intérieur en réalité augmentée</h3>
+          <p>Application Android qui place des meubles 3D dans une vraie pièce grâce à la détection de surfaces planes d’ARCore. Elle propose un catalogue de meubles, la gestion de projets et charge ses données depuis une API RESTful.</p>
+          <ul class="tags"><li>Kotlin</li><li>Jetpack Compose</li><li>ARCore</li><li>Retrofit</li><li>API REST</li></ul>
+          <a class="more" href="https://github.com/AHACII/kotlinoracle" target="_blank" rel="noopener">Voir le code sur GitHub</a>
+        </article>
+        <article class="card">
+          <h3>CRM complet — stage Supreme IT</h3>
+          <p>Application de gestion de la relation client : back-end Laravel en architecture MVC, front-end Vue.js, schéma de base de données et migrations, tests fonctionnels.</p>
+          <ul class="tags"><li>Laravel</li><li>Vue.js</li><li>MySQL</li></ul>
+        </article>
+        <article class="card">
+          <h3>Gestion de restaurant</h3>
+          <p>Application web responsive avec menu interactif et formulaire de réservation en ligne.</p>
+          <ul class="tags"><li>Angular</li><li>TypeScript</li><li>CSS3</li></ul>
+          <a class="more" href="https://github.com/AHACII/APP-REST1" target="_blank" rel="noopener">Voir le code sur GitHub</a>
+        </article>
+      </div>
+    </section>
 
-    <!-- Script / CSS -->
-    <script type="module" crossorigin src="/assets/index-BVCZSD01.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BxdfG-At.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+    <section id="competences">
+      <h2>Compétences</h2>
+      <div class="skills">
+        <div><h3>Android</h3><ul><li>Kotlin</li><li>Java</li><li>Jetpack Compose</li><li>ARCore</li><li>Retrofit</li><li>Android SDK</li></ul></div>
+        <div><h3>Front-end</h3><ul><li>React.js</li><li>Vue.js</li><li>Angular</li><li>TypeScript</li><li>Vite</li><li>HTML5 / CSS3</li></ul></div>
+        <div><h3>Back-end et données</h3><ul><li>Laravel</li><li>Spring Boot</li><li>PHP</li><li>Python</li><li>MySQL</li><li>Oracle SQL</li></ul></div>
+        <div><h3>Design UI/UX</h3><ul><li>Adobe XD</li><li>Photoshop</li><li>Maquettage</li></ul></div>
+        <div><h3>Outils</h3><ul><li>Git / GitHub</li><li>Android Studio</li><li>IntelliJ IDEA</li><li>VS Code</li><li>Postman</li></ul></div>
+        <div><h3>Langues</h3><ul><li>Arabe : natif</li><li>Français : B2</li><li>Anglais : B1</li></ul></div>
+      </div>
+    </section>
+
+    <section id="parcours">
+      <h2>Parcours</h2>
+      <ol class="timeline">
+        <li><time>Juil. – Août 2026</time><h3>Stagiaire Full Stack, Supreme IT</h3><p>Stage de fin de 3ᵉ année. J’ai développé un CRM avec Laravel et Vue.js, conçu la base de données et intégré le front et le back.</p></li>
+        <li><time>2023 – aujourd’hui</time><h3>Développeur web et designer UI/UX, freelance</h3><p>Sites responsives en React, Vite, HTML5 et CSS3, maquettés sur Adobe XD et Photoshop. Je gère chaque projet de A à Z, du recueil des besoins à la livraison, avec une attention particulière aux performances.</p></li>
+        <li><time>2023 – 2027</time><h3>Cycle ingénieur en génie informatique, SUPMTI Oujda</h3><p>Actuellement en CISI 4 (Bac+4).</p></li>
+      </ol>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Parlons de votre stage ou de votre projet</h2>
+      <p>Je cherche un stage de fin d’études (PFE) en développement mobile ou web. Autonome, assidu et à l’aise en équipe, j’aime prendre des initiatives.</p>
+      <div class="links">
+        <a class="btn main" href="mailto:abderrahimahadji@gmail.com">abderrahimahadji@gmail.com</a>
+        <a class="btn" href="https://linkedin.com/in/ahadjiabderrahim" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/ahacii" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Abderrahim Ahadji. Oujda, Maroc.</footer>
+</div>
+
+<script>
+(function(){
+  var screen=document.getElementById('screen'),count=document.getElementById('count'),n=0;
+  var base=count.textContent;
+  function place(x,y){
+    var p=document.createElement('span');p.className='piece';
+    p.style.left=x+'px';p.style.top=y+'px';screen.appendChild(p);n++;
+    count.textContent=n+(n>1?' meubles placés':' meuble placé');
+  }
+  screen.addEventListener('click',function(e){
+    var r=screen.getBoundingClientRect(),y=e.clientY-r.top;
+    if(y<r.height*0.5)y=r.height*0.5+20; // only on the floor
+    place(e.clientX-r.left,y);
+  });
+  screen.addEventListener('keydown',function(e){
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();
+      var r=screen.getBoundingClientRect();
+      place(40+Math.random()*(r.width-80),r.height*0.55+Math.random()*r.height*0.35);}
+  });
+  document.getElementById('reset').addEventListener('click',function(){
+    screen.querySelectorAll('.piece').forEach(function(p){p.remove()});n=0;count.textContent=base;
+  });
+})();
+</script>
+</body>
 </html>
